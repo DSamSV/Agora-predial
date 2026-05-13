@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "Información catastral de un predio rural.",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string", "description": "Nombre de la finca o lote" },
+        "municipio": { "type": "string", "enum": ["Turbo", "Apartadó", "Carepa", "Chigorodó", "Necoclí"] },
+        "numero_catastral": { "type": "string", "description": "Código catastral único" },
+        "area_hectareas": { "type": "number" },
+        "estado_catastral": { "type": "string", "enum": ["Vigente", "En trámite", "Baja"] },
+        "titular_registral": { "type": "string" },
+        "estado_legal": { "type": "string", "enum": ["Propiedad Privada", "Ejido", "Baldío", "Resguardo Indígena"] },
+        "coordenadas_utm": { "type": "string", "description": "Coordenadas en formato UTM" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "historial": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fecha": { "type": "string" },
+              "titulo": { "type": "string" },
+              "descripcion": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["nombre", "municipio", "numero_catastral", "area_hectareas", "lat", "lng"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Colección de predios rurales en Urabá."
+    }
+  }
+}

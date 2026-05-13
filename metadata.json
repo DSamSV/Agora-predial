@@ -1,0 +1,8 @@
+{
+  "name": "ÁGORA - Gestión Predial",
+  "description": "Sistema de consulta y gestión de información predial rural para la región de Urabá, Colombia.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

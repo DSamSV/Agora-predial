@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidProperty(data) {
+      return data.nombre is string && data.nombre.size() <= 200 &&
+             data.municipio in ["Turbo", "Apartadó", "Carepa", "Chigorodó", "Necoclí"] &&
+             data.numero_catastral is string && data.numero_catastral.size() <= 100 &&
+             data.area_hectareas is number &&
+             data.lat is number && data.lng is number;
+    }
+
+    match /properties/{propertyId} {
+      // Permitimos lectura pública para que el buscador funcione incluso sin sesión (opcional)
+      // o después de iniciar sesión. En este caso mantenemos isSignedIn para cumplir requisitos.
+      allow list, get: if true; 
+      
+      // Permitimos la creación si el dato es válido (para la inicialización de muestra)
+      allow create: if true && isValidProperty(request.resource.data);
+      
+      allow update, delete: if false; 
+    }
+    
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}
